@@ -47,7 +47,7 @@ const rawArticlesData = [
 
       <h3>AI 人體功能評估與在宅健康服務成果交流日</h3>
       <p>2026 年 10 月 23 日，國家衛生研究院與建豐健康科技共同舉辦「AI 人體功能評估與在宅健康服務成果交流日」。活動採線上方式辦理，共計 54 位來自醫療、學術研究、健康促進及第一線照護領域的專家與實務工作者參與。</p>
-      <p>本次研討會由計畫主持人國家衛生研究院廖倫德博士及建豐健康科技創辦人暨董事長林凱馳共同主持，並邀請多位專家學者進行專題分享：</p>
+      <p>本次研討會由計畫主持人國家衛生研究院廖倫德博士及建豐健康科技創辦人暨董事長林凱馳博士共同主持，並邀請多位專家學者進行專題分享：</p>
       <ul>
         <li>花蓮慈濟醫院 王英偉醫師</li>
         <li>國立陽明交通大學 郭憲文教授</li>
@@ -100,7 +100,7 @@ const rawArticlesData = [
 
       <h3>AI Human Function Assessment and Home Health Services Results Exchange Day</h3>
       <p>On October 23, 2026, NHRI and FongAI co-hosted the AI Human Function Assessment and Home Health Services Results Exchange Day. The online event brought together 54 experts and practitioners from medicine, academic research, health promotion and frontline care.</p>
-      <p>The event was co-chaired by the project's principal investigator, Dr. Lun-De Liao of NHRI, and Lin Kai-Chih, Founder and Chairman of FongAI. Invited experts gave talks:</p>
+      <p>The event was co-chaired by the project's principal investigator, Dr. Lun-De Liao of NHRI, and Dr. Lin Kai-Chih, Founder and Chairman of FongAI. Invited experts gave talks:</p>
       <ul>
         <li>Dr. Ying-Wei Wang, Hualien Tzu Chi Hospital</li>
         <li>Professor Hsien-Wen Kuo, National Yang Ming Chiao Tung University</li>
@@ -153,7 +153,7 @@ const rawArticlesData = [
 
       <h3>AI 身体機能評価・在宅健康サービス成果交流会</h3>
       <p>2026年10月23日、国家衛生研究院と建豊健康科技は「AI 身体機能評価・在宅健康サービス成果交流会」を共同開催しました。オンラインで行われ、医療、学術研究、健康増進、介護現場の専門家や実務者など計54名が参加しました。</p>
-      <p>交流会では、プロジェクトの研究代表者である国家衛生研究院の廖倫徳博士と、建豊健康科技の創業者兼董事長である林凱馳氏が共同で座長を務め、専門家による講演が行われました。</p>
+      <p>交流会では、プロジェクトの研究代表者である国家衛生研究院の廖倫徳博士と、建豊健康科技の創業者兼董事長である林凱馳博士が共同で座長を務め、専門家による講演が行われました。</p>
       <ul>
         <li>花蓮慈済病院 王英偉医師</li>
         <li>国立陽明交通大学 郭憲文教授</li>

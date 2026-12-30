@@ -5,6 +5,13 @@
   margin-top: -100px;
 }
 
+/* 標題換行：覆蓋 global.css 中文 h1 的 keep-all，避免英文單字被切開 */
+.page-article-detail #detail-title {
+  word-break: normal;
+  overflow-wrap: break-word;
+  line-break: auto;
+}
+
 .page-article-detail .breadcrumb-item a {
   color: var(--jf-accent);
   text-decoration: none;
