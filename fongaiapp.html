@@ -3,7 +3,7 @@
   <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-<meta name="version" content="20260605083705" />
+<meta name="version" content="20261230091602" />
 
 <title>建豐健康科技｜FongAI 動態骨架防跌專家</title>
 
@@ -97,8 +97,9 @@
   }
 </script>
 
-<link rel="icon" href="/fongai/assets/images/favicon.ico?v=20260605083705" />
-<script type="module" src="/fongai/js/i18n.js?v=20260605083705"></script>
+<link rel="icon" href="/fongai/assets/images/favicon.ico?v=20261230091602" />
+<script type="module" src="/fongai/js/i18n.js?v=20261230091602"></script>
+<script src="/fongai/js/search-ui.js?v=20261230091602" defer></script>
 
 <link
   href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap"
@@ -116,8 +117,8 @@
 />
 
 
-  <script type="module" crossorigin src="/fongai/assets/style.Dok9r8Ok.js?v=20260605083705"></script>
-  <link rel="stylesheet" crossorigin href="/fongai/assets/style.B5-KRw6y.css?v=20260605083705">
+  <script type="module" crossorigin src="/fongai/assets/search.DUgUqRKP.js?v=20261230091602"></script>
+  <link rel="stylesheet" crossorigin href="/fongai/assets/search.CkZuaL5R.css?v=20261230091602">
 
   <body class="page-product">
     <nav class="navbar navbar-expand-lg fixed-top">
@@ -128,6 +129,16 @@
       <img src="/fongai/assets/images/logo.png" alt="logo" />
       <span data-i18n="nav.name">建豐健康科技FongAI</span>
     </a>
+
+    <!-- SEARCH (mobile: between logo and hamburger) -->
+    <button
+      type="button"
+      class="btn btn-search js-search-toggle navbar-search-mobile"
+      aria-label="搜尋網站"
+      title="搜尋網站"
+    >
+      <i class="bi bi-search" aria-hidden="true"></i>
+    </button>
 
     <!-- HAMBURGER -->
 
@@ -338,11 +349,23 @@
         <li class="nav-item">
           <a
             class="nav-link"
-            href="https://fongai.co/dashboard/login.html"
+            href="https://fongai.co/dashboard"
             data-i18n="nav.partnerLogin"
           >
             夥伴登入
           </a>
+        </li>
+
+        <!-- SEARCH (desktop: before language) -->
+        <li class="nav-item d-none d-lg-block ms-lg-2">
+          <button
+            type="button"
+            class="btn btn-search js-search-toggle"
+            aria-label="搜尋網站"
+            title="搜尋網站"
+          >
+            <i class="bi bi-search" aria-hidden="true"></i>
+          </button>
         </li>
 
         <!-- LANGUAGE -->
@@ -860,6 +883,32 @@
                   </button>
                 </div>
               </div>
+              <div class="border-top p-3">
+                <div
+                  class="d-flex align-items-center justify-content-between flex-wrap gap-3"
+                >
+                  <div class="file-info d-flex align-items-center">
+                    <div class="pdf-pill me-3">
+                      <i class="bi bi-file-earmark-pdf-fill"></i>
+                    </div>
+                    <div
+                      class="fw-bold text-dark"
+                      data-i18n="manual.step5_file_jp"
+                    >
+                      FongAI APP操作手冊_V1.1.6_JP
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    id="downloadBtn"
+                    class="btn btn-primary rounded-pill px-4 shadow"
+                    data-i18n="manual.step5_download"
+                    onclick="handleDownload('jp')"
+                  >
+                    下載 PDF
+                  </button>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -1040,30 +1089,21 @@
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 
-    <script type="module" src="/fongai/js/main.js?v=20260605083705"></script>
-    <script type="module" src="/fongai/js/animation.js?v=20260605083705"></script>
+    <script type="module" src="/fongai/js/main.js?v=20261230091602"></script>
+    <script type="module" src="/fongai/js/animation.js?v=20261230091602"></script>
     <script>
-      // function handleDownload() {
-      //   const filePath = "./assets/pdf/FongAI APP操作手冊_V1.1.6_TW.pdf";
-      //   const fileName = "FongAI APP操作手冊_V1.1.6_TW.pdf";
-
-      //   const link = document.createElement("a");
-      //   link.href = filePath;
-      //   link.download = fileName;
-
-      //   document.body.appendChild(link);
-      //   link.click();
-      //   document.body.removeChild(link);
-      // }
-      // 把所有檔案資訊集中管理
       const fileConfig = {
         tw: {
-          path: "./assets/pdf/FongAI APP操作手冊_V1.1.6_TW.pdf",
-          name: "FongAI APP操作手冊_V1.1.6_TW.pdf",
+          path: "./assets/pdf/FongAI APP操作手冊_V1.1.6_TC.pdf",
+          name: "FongAI APP操作手冊_V1.1.6_TC.pdf",
         },
         en: {
-          path: "./assets/pdf/FongAI APP操作手冊_V1.1.6_EN.pdf",
-          name: "FongAI APP操作手冊_V1.1.6_EN.pdf",
+          path: "./assets/pdf/FongAI_APP_User_Manual_V1.1.6_EN.pdf",
+          name: "FongAI_APP_User_Manual_V1.1.6_EN.pdf",
+        },
+        jp: {
+          path: "./assets/pdf/FongAI_APP_操作マニュアル_V1.1.6_JP.pdf",
+          name: "FongAI_APP_操作マニュアル_V1.1.6_JP.pdf",
         },
       };
 

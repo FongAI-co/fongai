@@ -2,7 +2,183 @@
  * FongAI 文章資料庫
  * 所有的文章內容都管理在這裡
  */
-const articlesData = [
+const BASE_URL = window.location.pathname.startsWith("/fongai/")
+  ? "/fongai/"
+  : "/";
+
+function resolveAssetPath(value) {
+  if (typeof value !== "string") return value;
+  return value.replaceAll("./assets/", `${BASE_URL}assets/`);
+}
+
+const rawArticlesData = [
+  {
+    id: "enterprise-2026-009",
+    category: "enterprise",
+    categoryName_zh: "合作案例",
+    categoryName_en: "Case Studies",
+    categoryName_ja: "導入事例",
+    date: "2026-12-30",
+    image: "./assets/images/cases/nhri-fongai-bac.jpg",
+
+    // ===== 中文 =====
+    title_zh: "國衛院攜手建豐健康科技｜FongAI ONE 完成五處智慧健康場域實證",
+    excerpt_zh:
+      "建豐健康科技攜手國家衛生研究院，以非接觸式 AI 動態骨架辨識技術為核心，於臺北、臺中、臺南及臺東完成五處示範場域導入，累計逾千人次健康鑑測，讓智慧科技走入長者生活。",
+    content_zh: `
+      <p><strong>推動 AI 在宅健康服務，讓智慧科技走入長者生活</strong></p>
+      <p>隨著臺灣邁入超高齡社會，如何及早掌握長者身體功能退化與跌倒風險，並將健康評估延伸至社區及居家環境，已成為公共衛生、長期照顧與在宅健康服務的重要課題。</p>
+      <p>建豐健康科技攜手國家衛生研究院生醫工程與奈米醫學研究所，推動「AI 人體功能評估與健康篩檢系統」計畫，以非接觸式 AI 動態骨架辨識技術為核心，透過系統整合與跨場域實證，建立兼具便利性、標準化與持續追蹤能力的智慧健康服務模式。</p>
+
+      <h3>FongAI ONE｜打造一站式智慧健康篩檢系統</h3>
+      <p>本計畫以建豐健康科技自主研發的 <strong>FongAI ONE 高齡行動力健康與量六力一體機</strong> 為核心，整合 AI 動態骨架辨識、邊緣運算、人體功能評估及量六力數位化篩檢。</p>
+      <p>長者無須穿戴額外感測設備，透過平衡、五次坐站及行走等簡易動作，即可於約 1 至 3 分鐘內完成核心行動力鑑測，取得個人化評估報告與跌倒風險分析結果，搭配後台數據管理與歷次檢測追蹤功能，協助第一線健康服務人員掌握長者健康狀態，作為後續健康促進與資源轉介的參考。</p>
+
+      <h3>五處跨區域場域實證，累計逾千人次健康鑑測</h3>
+      <p>本計畫於臺北、臺中、臺南及臺東完成五處示範場域導入：</p>
+      <ul>
+        <li>臺北市萬華龍山老人服務暨日間照顧中心</li>
+        <li>臺北市信義區健康服務中心</li>
+        <li>菲特邦健康管理臺中據點</li>
+        <li>臺南永安日照中心</li>
+        <li>臺東聖母醫院快樂運動館</li>
+      </ul>
+      <p>透過不同類型健康服務場域的實際導入，驗證 AI 健康鑑測技術的應用可行性與場域適應性，其中，臺南永安日照中心更將 AI 鑑測延伸至長者居家環境，結合物理治療師的專業評估與運動指導，展現智慧健康科技在在宅健康服務中的實際應用價值。</p>
+
+      <h3>AI 人體功能評估與在宅健康服務成果交流日</h3>
+      <p>2026 年 10 月 23 日，國家衛生研究院與建豐健康科技共同舉辦「AI 人體功能評估與在宅健康服務成果交流日」。活動採線上方式辦理，共計 54 位來自醫療、學術研究、健康促進及第一線照護領域的專家與實務工作者參與。</p>
+      <p>本次研討會由計畫主持人國家衛生研究院廖倫德博士及建豐健康科技創辦人暨董事長林凱馳共同主持，並邀請多位專家學者進行專題分享：</p>
+      <ul>
+        <li>花蓮慈濟醫院 王英偉醫師</li>
+        <li>國立陽明交通大學 郭憲文教授</li>
+        <li>國立成功大學 林麗娟教授</li>
+      </ul>
+      <p>活動亦邀請以下合作單位代表，分享各自在社區健康促進、公共衛生及日間照顧場域中的實證經驗：</p>
+      <ul>
+        <li>菲特邦健康管理 邱柏豪創辦人</li>
+        <li>臺北市信義區健康服務中心 張家慧護理師</li>
+        <li>春日禾社會企業股份有限公司 黃起富董事長</li>
+      </ul>
+      <p>透過跨領域專業交流，從學術研究、技術創新到第一線場域實踐，共同探討 AI 人體功能評估與在宅健康服務的整合應用及未來發展方向。</p>
+
+      <h3>從場域實證走向智慧健康照護新未來</h3>
+      <p>此次與國家衛生研究院的合作，不僅展現建豐健康科技在 AI 人體功能評估、系統整合與跨場域實證方面的研發能力，也進一步建立智慧健康科技應用於在宅健康服務的實務基礎。</p>
+      <p>未來，建豐健康科技將持續深化 AI 核心技術，推動 FongAI ONE 於公共衛生、醫療院所、長期照顧、社區健康促進及在宅健康服務等多元場域的應用。</p>
+      <p>透過科研合作、科技創新與第一線照護資源的整合，讓健康評估更貼近長者的日常生活，實現早期辨識、適切介入與持續追蹤，為超高齡社會打造更具可近性與延續性的智慧健康服務模式。</p>
+
+      <h3>研討會精華影片</h3>
+      <p>透過「AI 人體功能評估與在宅健康服務成果交流日」精華影片，一同回顧專家學者的前瞻觀點、第一線場域的實證經驗，以及建豐健康科技推動 AI 在宅健康服務的實踐成果。</p>
+      <div style="position: relative; width: 100%; aspect-ratio: 16 / 9; margin: 1.5rem 0;">
+        <iframe src="https://www.youtube.com/embed/UBAOO_bM3SE" title="研討會精華影片" style="position: absolute; inset: 0; width: 100%; height: 100%; border: 0;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </div>
+    `,
+
+    // ===== 英文 =====
+    title_en:
+      "NHRI and FongAI Complete Field Validation of FongAI ONE at Five Smart Health Sites",
+    excerpt_en:
+      "FongAI and the National Health Research Institutes deployed contactless AI motion skeleton recognition at five demonstration sites in Taipei, Taichung, Tainan and Taitung, completing more than 1,000 health assessments and bringing smart technology into the lives of older adults.",
+    content_en: `
+      <p><strong>Advancing AI home health services and bringing smart technology into the lives of older adults</strong></p>
+      <p>As Taiwan becomes a super-aged society, detecting functional decline and fall risk early, and extending health assessments into communities and homes, have become important issues for public health, long-term care and home health services.</p>
+      <p>FongAI has partnered with the Institute of Biomedical Engineering and Nanomedicine at the National Health Research Institutes (NHRI) on the AI Human Function Assessment and Health Screening System project. Built around contactless AI motion skeleton recognition, the project uses system integration and validation across multiple sites to establish a smart health service model that is convenient, standardized and capable of continuous follow-up.</p>
+
+      <h3>FongAI ONE: An All-in-One Smart Health Screening System</h3>
+      <p>The project centers on <strong>FongAI ONE, an all-in-one device for senior mobility health and six-capacity screening</strong>, developed in-house by FongAI. It integrates AI motion skeleton recognition, edge computing, human function assessment and digital six-capacity screening.</p>
+      <p>Older adults do not need to wear any additional sensors. Through simple movements such as balance, five-times sit-to-stand and walking, they can complete a core mobility assessment in about 1 to 3 minutes and receive a personalized report with fall risk analysis. Together with back-end data management and tracking of past assessments, the system helps frontline health workers understand each person's condition and serves as a reference for subsequent health promotion and referrals.</p>
+
+      <h3>Five Sites Across Taiwan, More Than 1,000 Health Assessments</h3>
+      <p>The project was deployed at five demonstration sites in Taipei, Taichung, Tainan and Taitung:</p>
+      <ul>
+        <li>Wanhua Longshan Senior Service Center, Taipei City</li>
+        <li>Taipei Xinyi District Health Center</li>
+        <li>Fitbon Health Management, Taichung site</li>
+        <li>Yong'an Day Care Center, Tainan</li>
+        <li>Happy Exercise Center, St. Mary's Hospital Taitung</li>
+      </ul>
+      <p>Deployment across different types of health service settings validated the feasibility and adaptability of AI health assessment technology. The Yong'an Day Care Center in Tainan went a step further by extending AI assessments into older adults' homes, combining them with professional evaluation and exercise guidance from physical therapists and demonstrating the practical value of smart health technology in home health services.</p>
+
+      <h3>AI Human Function Assessment and Home Health Services Results Exchange Day</h3>
+      <p>On October 23, 2026, NHRI and FongAI co-hosted the AI Human Function Assessment and Home Health Services Results Exchange Day. The online event brought together 54 experts and practitioners from medicine, academic research, health promotion and frontline care.</p>
+      <p>The event was co-chaired by the project's principal investigator, Dr. Lun-De Liao of NHRI, and Lin Kai-Chih, Founder and Chairman of FongAI. Invited experts gave talks:</p>
+      <ul>
+        <li>Dr. Ying-Wei Wang, Hualien Tzu Chi Hospital</li>
+        <li>Professor Hsien-Wen Kuo, National Yang Ming Chiao Tung University</li>
+        <li>Professor Li-Chuan Lin, National Cheng Kung University</li>
+      </ul>
+      <p>Representatives of partner organizations also shared their field experience in community health promotion, public health and day care:</p>
+      <ul>
+        <li>Po-Hao Chiu, Founder, Fitbon Health Management</li>
+        <li>Chia-Hui Chang, Nurse, Taipei Xinyi District Health Center</li>
+        <li>Chi-Fu Huang, Chairman, Chun Ri He Social Enterprise Co., Ltd. (春日禾社會企業)</li>
+      </ul>
+      <p>Spanning academic research, technological innovation and frontline practice, the cross-disciplinary exchange explored how AI human function assessment and home health services can be integrated and where they are headed.</p>
+
+      <h3>From Field Validation to the Future of Smart Health Care</h3>
+      <p>The collaboration with NHRI demonstrates FongAI's research and development capabilities in AI human function assessment, system integration and multi-site validation. It also lays a practical foundation for applying smart health technology to home health services.</p>
+      <p>FongAI will continue to advance its core AI technology and promote the use of FongAI ONE in public health, medical institutions, long-term care, community health promotion and home health services.</p>
+      <p>By integrating research collaboration, technological innovation and frontline care resources, FongAI aims to bring health assessments closer to the daily lives of older adults. The goal is to enable early identification, appropriate intervention and continuous follow-up, creating a more accessible and sustained smart health service model for a super-aged society.</p>
+
+      <h3>Event Highlights Video</h3>
+      <p>Watch the highlights of the AI Human Function Assessment and Home Health Services Results Exchange Day to revisit the experts' forward-looking perspectives, field experience from the front line, and FongAI's achievements in advancing AI home health services.</p>
+      <div style="position: relative; width: 100%; aspect-ratio: 16 / 9; margin: 1.5rem 0;">
+        <iframe src="https://www.youtube.com/embed/UBAOO_bM3SE" title="Event Highlights Video" style="position: absolute; inset: 0; width: 100%; height: 100%; border: 0;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </div>
+    `,
+
+    // ===== 日文 =====
+    title_ja:
+      "台湾国家衛生研究院と建豊健康科技、FongAI ONE の実証を5施設で完了",
+    excerpt_ja:
+      "建豊健康科技は台湾の国家衛生研究院と連携し、非接触型 AI 動態骨格認識技術を台北・台中・台南・台東の5つのモデル施設に導入しました。延べ1,000人を超える健康測定を実施し、スマート技術を高齢者の暮らしに届けています。",
+    content_ja: `
+      <p><strong>AI 在宅健康サービスを推進し、スマート技術を高齢者の暮らしへ</strong></p>
+      <p>台湾が超高齢社会を迎えるなか、高齢者の身体機能の低下や転倒リスクを早期に把握し、健康評価を地域や自宅へ広げることは、公衆衛生、長期介護、在宅健康サービスにおける重要な課題となっています。</p>
+      <p>建豊健康科技（FongAI）は、国家衛生研究院（NHRI）の生体医工学・ナノ医学研究所と連携し、「AI 身体機能評価・健康スクリーニングシステム」プロジェクトを推進しています。非接触型 AI 動態骨格認識技術を中核に、システム統合と複数施設での実証を通じて、利便性、標準化、継続的なフォローアップを兼ね備えたスマート健康サービスモデルの構築を進めています。</p>
+
+      <h3>FongAI ONE｜ワンストップのスマート健康スクリーニングシステム</h3>
+      <p>本プロジェクトの中核となるのは、建豊健康科技が自社開発した <strong>FongAI ONE（高齢者の行動力測定と「量六力」スクリーニングの一体型デバイス）</strong> です。AI 動態骨格認識、エッジコンピューティング、身体機能評価、そして高齢者の6つの機能を確認する「量六力」のデジタルスクリーニングを統合しています。</p>
+      <p>高齢者は追加のセンサーを装着する必要がありません。バランス、5回立ち座り、歩行などの簡単な動作により、約1～3分で主要な行動力測定が完了し、個人別の評価レポートと転倒リスクの分析結果を受け取れます。さらに、管理画面でのデータ管理と過去の測定結果の追跡機能により、現場の健康サービス担当者が高齢者の健康状態を把握し、その後の健康増進や適切な支援先への紹介の参考とすることができます。</p>
+
+      <h3>地域をまたぐ5施設で実証、延べ1,000人超の健康測定</h3>
+      <p>本プロジェクトでは、台北、台中、台南、台東の5つのモデル施設への導入を完了しました。</p>
+      <ul>
+        <li>台北市万華龍山高齢者サービスセンター</li>
+        <li>台北市信義区健康センター</li>
+        <li>フィットボン健康管理 台中拠点</li>
+        <li>台南永安デイケアセンター</li>
+        <li>台東聖母病院 快楽運動館</li>
+      </ul>
+      <p>さまざまな健康サービスの現場への導入を通じて、AI 健康測定技術の実用性と現場への適応性を検証しました。なかでも台南永安デイケアセンターでは、AI 測定を高齢者の自宅にまで広げ、理学療法士による専門的な評価と運動指導を組み合わせることで、在宅健康サービスにおけるスマート健康技術の実用的な価値を示しました。</p>
+
+      <h3>AI 身体機能評価・在宅健康サービス成果交流会</h3>
+      <p>2026年10月23日、国家衛生研究院と建豊健康科技は「AI 身体機能評価・在宅健康サービス成果交流会」を共同開催しました。オンラインで行われ、医療、学術研究、健康増進、介護現場の専門家や実務者など計54名が参加しました。</p>
+      <p>交流会では、プロジェクトの研究代表者である国家衛生研究院の廖倫徳博士と、建豊健康科技の創業者兼董事長である林凱馳氏が共同で座長を務め、専門家による講演が行われました。</p>
+      <ul>
+        <li>花蓮慈済病院 王英偉医師</li>
+        <li>国立陽明交通大学 郭憲文教授</li>
+        <li>国立成功大学 林麗娟教授</li>
+      </ul>
+      <p>また、連携機関の代表者が、地域の健康増進、公衆衛生、デイケアの現場における実証経験を紹介しました。</p>
+      <ul>
+        <li>フィットボン健康管理 創業者 邱柏豪氏</li>
+        <li>台北市信義区健康センター 看護師 張家慧氏</li>
+        <li>春日禾社会企業股份有限公司 董事長 黄起富氏</li>
+      </ul>
+      <p>学術研究、技術革新から現場での実践まで、分野を越えた交流を通じて、AI 身体機能評価と在宅健康サービスの統合的な活用と今後の方向性について議論しました。</p>
+
+      <h3>現場での実証から、スマートヘルスケアの新たな未来へ</h3>
+      <p>今回の国家衛生研究院との連携は、AI 身体機能評価、システム統合、複数施設での実証における建豊健康科技の研究開発力を示すとともに、スマート健康技術を在宅健康サービスに応用するための実践的な基盤を築くものとなりました。</p>
+      <p>今後も建豊健康科技は AI の中核技術を深化させ、公衆衛生、医療機関、長期介護、地域の健康増進、在宅健康サービスなど、多様な現場での FongAI ONE の活用を推進してまいります。</p>
+      <p>研究連携、技術革新、介護現場の資源を統合することで、健康評価を高齢者の日常生活により身近なものとし、早期発見、適切な介入、継続的なフォローアップを実現します。そして、超高齢社会に向けて、より利用しやすく継続性のあるスマート健康サービスモデルを築いてまいります。</p>
+
+      <h3>交流会ハイライト動画</h3>
+      <p>「AI 身体機能評価・在宅健康サービス成果交流会」のハイライト動画で、専門家の先進的な視点、現場での実証経験、そして建豊健康科技が推進する AI 在宅健康サービスの成果をご覧ください。</p>
+      <div style="position: relative; width: 100%; aspect-ratio: 16 / 9; margin: 1.5rem 0;">
+        <iframe src="https://www.youtube.com/embed/UBAOO_bM3SE" title="交流会ハイライト動画" style="position: absolute; inset: 0; width: 100%; height: 100%; border: 0;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </div>
+    `,
+  },
   {
     id: "enterprise-2026-004",
     category: "enterprise",
@@ -576,3 +752,13 @@ const articlesData = [
       `,
   },
 ];
+
+const articlesData = rawArticlesData.map((article) => {
+  const normalized = {};
+
+  Object.entries(article).forEach(([key, value]) => {
+    normalized[key] = resolveAssetPath(value);
+  });
+
+  return normalized;
+});

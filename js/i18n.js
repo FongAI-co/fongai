@@ -6,7 +6,6 @@ window.setLang = async function (lang) {
 async function loadLang(lang) {
   document.documentElement.lang = lang;
 
-  // 路徑判斷：增加對 WordPress 子目錄 /fongai/ 的支援
   const isSubFolder =
     location.hostname.includes("github.io") ||
     location.pathname.startsWith("/fongai/");
@@ -56,6 +55,8 @@ async function loadLang(lang) {
     console.error("JSON 解析錯誤，可能是路徑不對抓到了 404 頁面:", error);
   }
 }
+
+window.loadLang = loadLang;
 
 document.addEventListener("DOMContentLoaded", () => {
   const savedLang = localStorage.getItem("lang") || "zh";
